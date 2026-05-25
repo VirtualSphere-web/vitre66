@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vitres Teintées 66 – Perpignan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #080b10;
+    --dark: #0d1117;
+    --card: #111720;
+    --border: rgba(80,160,255,0.15);
+    --blue: #3b9eff;
+    --blue-dim: rgba(59,158,255,0.08);
+    --white: #f0f4ff;
+    --muted: rgba(200,215,240,0.5);
+    --accent: #00c3ff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 3rem;
+    background: rgba(8,11,16,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+  }
+
+  nav ul a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  nav ul a:hover { color: var(--white); }
+
+  .nav-cta {
+    background: var(--accent);
+    color: var(--black) !important;
+    padding: 0.45rem 1.2rem;
+    border-radius: 2px;
+    font-weight: 600 !important;
+    letter-spacing: 0.05em;
+    transition: opacity 0.2s !important;
+  }
+
+  .nav-cta:hover { opacity: 0.85; color: var(--black) !important; }
+
+  /* ===== HERO ===== */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 8rem 3rem 5rem;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 60% 40%, rgba(0,150,255,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 80% at 80% 70%, rgba(0,195,255,0.05) 0%, transparent 60%);
+  }
+
+  /* Tinted window effect lines */
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      170deg,
+      transparent,
+      transparent 60px,
+      rgba(0,195,255,0.025) 60px,
+      rgba(0,195,255,0.025) 61px
+    );
+  }
+
+  .hero-content {
+    position: relative;
+    max-width: 740px;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(0,195,255,0.3);
+    padding: 0.35rem 1rem;
+    border-radius: 2px;
+    margin-bottom: 2rem;
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 10vw, 8rem);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 1.2rem;
+    color: var(--muted);
+    font-weight: 300;
+    font-style: italic;
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.03em;
+    max-width: 500px;
+  }
+
+  .hero-sub strong {
+    color: rgba(200,215,240,0.85);
+    font-style: normal;
+    font-weight: 400;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--accent);
+    color: var(--black);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    border-radius: 2px;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    border: 1px solid rgba(200,215,240,0.2);
+    padding: 0.85rem 2rem;
+    border-radius: 2px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .btn-secondary:hover {
+    border-color: rgba(200,215,240,0.5);
+    background: rgba(200,215,240,0.05);
+  }
+
+  .hero-number {
+    position: absolute;
+    right: 3rem;
+    top: 50%;
+    transform: translateY(-50%);
+    writing-mode: vertical-rl;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    color: rgba(0,195,255,0.4);
+    text-transform: uppercase;
+    display: none;
+  }
+
+  @media(min-width: 900px) { .hero-number { display: block; } }
+
+  /* Big decorative "66" */
+  .hero-deco {
+    position: absolute;
+    right: -1rem;
+    bottom: -4rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(12rem, 28vw, 22rem);
+    color: rgba(0,195,255,0.04);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* ===== SECTION BASE ===== */
+  section { padding: 6rem 3rem; }
+
+  .section-tag {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    letter-spacing: 0.03em;
+    line-height: 1;
+    margin-bottom: 1.25rem;
+  }
+
+  .section-intro {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 520px;
+    margin-bottom: 3.5rem;
+  }
+
+  /* ===== AVANTAGES ===== */
+  #avantages { background: var(--dark); }
+
+  .avantages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .avantage-card {
+    background: var(--card);
+    padding: 2.5rem 2rem;
+    position: relative;
+    transition: background 0.3s;
+  }
+
+  .avantage-card:hover { background: rgba(17,23,32,0.9); }
+
+  .avantage-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .avantage-card:hover::before { opacity: 1; }
+
+  .avantage-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.25rem;
+    display: block;
+  }
+
+  .avantage-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.6rem;
+    color: var(--white);
+  }
+
+  .avantage-card p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  /* ===== SERVICES ===== */
+  #services { background: var(--black); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+    background: var(--blue-dim);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .service-card:hover {
+    border-color: rgba(0,195,255,0.35);
+    background: rgba(0,195,255,0.06);
+  }
+
+  .service-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: rgba(0,195,255,0.12);
+    position: absolute;
+    top: 0.5rem;
+    right: 1rem;
+    line-height: 1;
+  }
+
+  .service-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.6rem;
+    color: var(--white);
+  }
+
+  .service-card p {
+    color: var(--muted);
+    font-size: 0.875rem;
+    line-height: 1.65;
+    position: relative;
+  }
+
+  /* ===== DEVIS BANNER ===== */
+  #devis {
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+    padding: 5rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #devis::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 100% at 50% 50%, rgba(0,195,255,0.06), transparent 70%);
+  }
+
+  #devis > * { position: relative; }
+
+  .devis-badge {
+    display: inline-block;
+    background: rgba(0,195,255,0.12);
+    border: 1px solid rgba(0,195,255,0.3);
+    color: var(--accent);
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 0.4rem 1.2rem;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+  }
+
+  #devis h2 { margin-bottom: 0.75rem; }
+
+  #devis p {
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+    font-size: 1rem;
+  }
+
+  /* ===== CONTACT ===== */
+  #contact { background: var(--black); }
+
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  @media(max-width: 700px) {
+    .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    nav ul { display: none; }
+    .hero-number { display: none; }
+    .hero-deco { display: none; }
+    nav { padding: 1rem 1.5rem; }
+    #hero, section { padding-left: 1.5rem; padding-right: 1.5rem; }
+  }
+
+  .contact-info h2 { margin-bottom: 0.75rem; }
+
+  .contact-info p {
+    color: var(--muted);
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+  }
+
+  .contact-phone {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .phone-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,195,255,0.3);
+    background: rgba(0,195,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+
+  .phone-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.15rem;
+  }
+
+  .phone-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .phone-number:hover { color: var(--accent); }
+
+  .contact-detail {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .contact-detail span:first-child {
+    color: var(--accent);
+    font-size: 1rem;
+    width: 20px;
+    text-align: center;
+  }
+
+  /* Contact box */
+  .contact-box {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2rem;
+    background: var(--card);
+  }
+
+  .contact-box h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 1.5rem;
+    color: var(--white);
+  }
+
+  .form-group { margin-bottom: 1rem; }
+
+  .form-group label {
+    display: block;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(200,215,240,0.12);
+    border-radius: 3px;
+    padding: 0.65rem 0.85rem;
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: rgba(0,195,255,0.4);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 90px; }
+
+  .form-group select option { background: #111720; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+    padding: 2rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.08em;
+    color: var(--white);
+  }
+
+  .footer-logo span { color: var(--accent); }
+
+  footer p {
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-tag  { animation: fadeUp 0.6s ease both; }
+  h1         { animation: fadeUp 0.6s 0.1s ease both; }
+  .hero-sub  { animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-btns { animation: fadeUp 0.6s 0.3s ease both; }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a class="nav-logo" href="#">VITRES TEINTÉES <span>66</span></a>
+  <ul>
+    <li><a href="#avantages">Avantages</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#devis">Devis</a></li>
+    <li><a href="#contact" class="nav-cta">Nous contacter</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Spécialiste pose de vitres teintées — Perpignan</div>
+    <h1>PLUS FRAIS.<br><em>PLUS DE STYLE.</em><br>PLUS D'INTIMITÉ.</h1>
+    <p class="hero-sub">
+      Montage auto &amp; pro à Perpignan.<br>
+      <strong>Devis 100 % gratuit</strong> — rapide et sans engagement.
+    </p>
+    <div class="hero-btns">
+      <a href="tel:0773503897" class="btn-primary">
+        📞 Appeler maintenant
+      </a>
+      <a href="#devis" class="btn-secondary">
+        Demander un devis →
+      </a>
+    </div>
+  </div>
+  <div class="hero-deco">66</div>
+  <div class="hero-number">Vitres Teintées · Perpignan · 66</div>
+</section>
+
+<!-- AVANTAGES -->
+<section id="avantages">
+  <p class="section-tag reveal">Pourquoi choisir la teinte</p>
+  <h2 class="reveal">Trois bonnes raisons</h2>
+  <p class="section-intro reveal">Un investissement simple qui change le quotidien au volant.</p>
+
+  <div class="avantages-grid">
+    <div class="avantage-card reveal">
+      <span class="avantage-icon">❄️</span>
+      <h3>Plus frais</h3>
+      <p>Réduisez la chaleur à l'intérieur jusqu'à 60 %. Moins de clim, moins de conso, plus de confort même en plein été catalan.</p>
+    </div>
+    <div class="avantage-card reveal">
+      <span class="avantage-icon">✨</span>
+      <h3>Plus de style</h3>
+      <p>Une finition sombre et soignée qui transforme instantanément l'allure de votre véhicule. L'effet premium visible de loin.</p>
+    </div>
+    <div class="avantage-card reveal">
+      <span class="avantage-icon">🔒</span>
+      <h3>Plus d'intimité</h3>
+      <p>Protégez votre habitacle des regards indiscrets, vos affaires des convoitises et préservez votre tranquillité au quotidien.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <p class="section-tag reveal">Ce que nous faisons</p>
+  <h2 class="reveal">Nos prestations</h2>
+  <p class="section-intro reveal">Particuliers ou professionnels, nous intervenons sur tous types de véhicules.</p>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <h3>Pose vitre teintée auto</h3>
+      <p>Film haute qualité, posé avec soin sur toutes les vitres latérales et la lunette arrière. Résultat pro, sans bulle, sans joint apparent.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">02</div>
+      <h3>Montage professionnel</h3>
+      <p>Intervention rapide et propre, réalisée par un technicien expérimenté. Résultat garanti conforme à la réglementation en vigueur.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">03</div>
+      <h3>Devis gratuit & rapide</h3>
+      <p>Un simple appel suffit. On évalue votre véhicule, on vous propose le meilleur film selon vos besoins, sans frais ni engagement.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">04</div>
+      <h3>Véhicules pro & flottes</h3>
+      <p>Vous avez plusieurs véhicules ? Tarifs adaptés pour les professionnels, artisans et entreprises de la région de Perpignan.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DEVIS BANNER -->
+<section id="devis">
+  <span class="devis-badge">Devis gratuit</span>
+  <h2 class="reveal">Obtenez votre devis<br>en quelques secondes</h2>
+  <p class="reveal">Appelez directement ou laissez un message — on revient vers vous rapidement.</p>
+  <a href="tel:0773503897" class="btn-primary">
+    📞 07 73 50 38 97
+  </a>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-info reveal">
+      <p class="section-tag">Contact</p>
+      <h2>On vous répond<br>vite.</h2>
+      <p>Disponible pour toute question sur la pose de vitres teintées à Perpignan et aux alentours (département 66).</p>
+
+      <div class="contact-phone">
+        <div class="phone-icon">📞</div>
+        <div>
+          <div class="phone-label">Téléphone</div>
+          <a href="tel:0773503897" class="phone-number">07 73 50 38 97</a>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <span>📍</span>
+        <span>Perpignan & alentours — Pyrénées-Orientales (66)</span>
+      </div>
+      <div class="contact-detail">
+        <span>⏰</span>
+        <span>Disponible 6j/7 sur rendez-vous</span>
+      </div>
+      <div class="contact-detail">
+        <span>✅</span>
+        <span>Devis gratuit — sans engagement</span>
+      </div>
+    </div>
+
+    <div class="contact-box reveal">
+      <h3>Votre message</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Prénom</label>
+          <input type="text" placeholder="Jean">
+        </div>
+        <div class="form-group">
+          <label>Téléphone</label>
+          <input type="tel" placeholder="06 XX XX XX XX">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Véhicule</label>
+        <input type="text" placeholder="Ex : Peugeot 308 2021">
+      </div>
+      <div class="form-group">
+        <label>Prestation souhaitée</label>
+        <select>
+          <option>Vitres teintées — voiture particulière</option>
+          <option>Vitres teintées — SUV / Monospace</option>
+          <option>Montage pro / flotte entreprise</option>
+          <option>Autre — préciser ci-dessous</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message (optionnel)</label>
+        <textarea placeholder="Précisez vos besoins, disponibilités…"></textarea>
+      </div>
+      <button onclick="alert('Cette fonctionnalité sera activée sur la version finale du site !')" style="width:100%; background:var(--accent); color:var(--black); border:none; padding:0.9rem; font-family:\'Barlow\',sans-serif; font-weight:600; font-size:0.9rem; letter-spacing:0.08em; text-transform:uppercase; border-radius:3px; cursor:pointer; transition:opacity 0.2s;" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">
+        Envoyer ma demande →
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">VITRES TEINTÉES <span>66</span></div>
+  <p>Montage auto & pro — Perpignan, Pyrénées-Orientales</p>
+  <p>© 2025 Vitres Teintées 66 · Tous droits réservés</p>
+</footer>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), 80);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
